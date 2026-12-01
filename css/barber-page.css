@@ -85,6 +85,10 @@ a { color: inherit; }
   background: var(--cream-deep); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: .95rem;
 }
 
+/* Amenities (מתקנים ושירותים): chips */
+.bp-amenities { display: flex; flex-wrap: wrap; gap: 8px; }
+.bp-amenities .bp-chip { font-weight: 600; }
+
 /* Gallery: lazy, small thumbnails only */
 .bp-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .bp-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--cream-deep); display: block; }

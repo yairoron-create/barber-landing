@@ -150,6 +150,35 @@
     root.appendChild(cc);
   }
 
+  // "מתקנים ושירותים": closed checklist keys saved by the business (server/constants/amenities.js).
+  // Unknown/removed keys are ignored; the card is omitted entirely when nothing known is ticked.
+  var AMENITY_LABELS = {
+    parking: ['🅿️', 'חניה'],
+    access: ['♿', 'נגישות לכסא גלגלים'],
+    card: ['💳', 'תשלום בכרטיס אשראי'],
+    bit: ['📱', 'תשלום בביט / פייבוקס'],
+    ac: ['❄️', 'מיזוג אוויר'],
+    coffee: ['☕', 'קפה / שתייה'],
+    products: ['🛍️', 'מוצרי טיפוח למכירה'],
+    waiting: ['🪑', 'אזור המתנה'],
+    stay: ['🐕', 'אפשר להישאר עם הכלב'],
+    yard: ['🌳', 'חצר מוצלת'],
+    petproducts: ['🐾', 'מוצרים לכלבים וחתולים למכירה']
+  };
+  function renderAmenities(root, keys) {
+    if (!Array.isArray(keys)) return;
+    // Always in the fixed list order (not the order the business ticked them), so every page looks the same.
+    var known = Object.keys(AMENITY_LABELS).filter(function (k) { return keys.indexOf(k) !== -1; });
+    if (!known.length) return;
+    var ac = card('מתקנים ושירותים');
+    var wrap = el('div', 'bp-amenities');
+    known.forEach(function (k) {
+      wrap.appendChild(el('span', 'bp-chip', AMENITY_LABELS[k][0] + ' ' + AMENITY_LABELS[k][1]));
+    });
+    ac.appendChild(wrap);
+    root.appendChild(ac);
+  }
+
   // Lazy, small thumbnails only; no full-size load at all.
   function renderGallery(root, imgs, alt) {
     imgs = Array.isArray(imgs) ? imgs.filter(Boolean) : [];
@@ -228,7 +257,7 @@
   window.BPC = {
     APP: APP, $: $, el: el, ltr: ltr, link: link, card: card, cld: cld,
     renderHours: renderHours, promoActive: promoActive, renderServices: renderServices,
-    renderContact: renderContact, renderGallery: renderGallery, heroAvatar: heroAvatar,
+    renderContact: renderContact, renderAmenities: renderAmenities, renderGallery: renderGallery, heroAvatar: heroAvatar,
     getJson: getJson, showError: showError, showContent: showContent, runLoad: runLoad
   };
 })();

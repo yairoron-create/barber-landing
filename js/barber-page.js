@@ -33,6 +33,7 @@
       root.appendChild(hc);
     }
 
+    B.renderAmenities(root, info.amenities);
     B.renderContact(root, { phone: info.shopPhone || info.phone, address: info.shopAddress, instagramUrl: info.instagramUrl });
     B.renderGallery(root, info.shopImages, name);
 

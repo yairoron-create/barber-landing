@@ -84,6 +84,7 @@
       root.appendChild(hc);
     }
 
+    B.renderAmenities(root, shop.amenities);
     B.renderContact(root, { phone: shop.shopPhone || shop.ownerPhone, address: shop.address, instagramUrl: shop.instagramUrl });
     B.renderGallery(root, shop.shopImages, name);
 
