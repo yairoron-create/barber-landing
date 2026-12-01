@@ -171,9 +171,13 @@
     var known = Object.keys(AMENITY_LABELS).filter(function (k) { return keys.indexOf(k) !== -1; });
     if (!known.length) return;
     var ac = card('מתקנים ושירותים');
-    var wrap = el('div', 'bp-amenities');
+    var wrap = el('ul', 'bp-amenities');
     known.forEach(function (k) {
-      wrap.appendChild(el('span', 'bp-chip', AMENITY_LABELS[k][0] + ' ' + AMENITY_LABELS[k][1]));
+      // Plain list rows (not .bp-chip pills): pills are the look of the real buttons on this page.
+      var li = el('li', 'bp-amenity');
+      li.appendChild(el('span', 'bp-amenity-icon', AMENITY_LABELS[k][0]));
+      li.appendChild(el('span', 'bp-amenity-text', AMENITY_LABELS[k][1]));
+      wrap.appendChild(li);
     });
     ac.appendChild(wrap);
     root.appendChild(ac);
