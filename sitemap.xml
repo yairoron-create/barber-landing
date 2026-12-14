@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://barber-app.com/grooming.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://barber-app.com/why.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
