@@ -237,6 +237,9 @@ h1, h2 {
   margin-bottom: 36px;
 }
 
+.hero-whatsapp { margin: -20px 0 28px; font-size: 15px; }
+.hero-whatsapp a { display: inline-block; padding: 6px 0; color: var(--gold-light); text-decoration: underline; }
+
 .trust-badges {
   list-style: none;
   padding: 0;
