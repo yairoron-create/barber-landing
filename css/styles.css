@@ -423,6 +423,31 @@ h1, h2 {
 .feature-card h3 { font-size: 19px; margin-bottom: 8px; }
 .feature-card p { margin: 0; color: var(--text-muted); font-size: 15px; }
 
+/* "And more" strip under the feature cards (grooming page) */
+.more-features {
+  margin-top: 32px;
+  padding: 28px 28px 24px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.more-features h3 { font-size: 20px; margin: 0 0 16px; }
+.more-features ul {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 28px;
+}
+.more-features li { font-size: 15px; color: var(--text-muted); }
+.more-features li strong { color: var(--text); font-weight: 700; }
+.more-features-link { margin: 0; font-weight: 700; }
+.more-features-link a { color: var(--gold); text-decoration: underline; }
+@media (max-width: 700px) {
+  .more-features ul { grid-template-columns: 1fr; }
+}
+
 /* ===== How it works ===== */
 .how-it-works { background: var(--cream); }
 
