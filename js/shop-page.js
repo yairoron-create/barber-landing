@@ -87,6 +87,7 @@
     B.renderAmenities(root, shop.amenities);
     B.renderContact(root, { phone: shop.shopPhone || shop.ownerPhone, address: shop.address, instagramUrl: shop.instagramUrl });
     B.renderGallery(root, shop.shopImages, name);
+    B.renderPromoStrip(root, shop.promotionText, shop.promotionExpiry);
 
     // Booking CTA -> the app's shop page (the customer picks a team member there)
     B.showContent(B.APP + '/?shop=' + encodeURIComponent(shopId));

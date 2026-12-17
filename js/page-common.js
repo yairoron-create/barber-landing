@@ -82,6 +82,15 @@
     return !!text && (!expiry || new Date(expiry) >= new Date(new Date().toDateString()));
   }
 
+  // Closing promotion strip at the end of the page (the top one stays too); only when a promo is active.
+  function renderPromoStrip(root, text, expiry) {
+    if (!promoActive(text, expiry)) return;
+    var strip = el('div', 'bp-promo-strip');
+    strip.appendChild(el('span', 'bp-promo-strip-icon', '🎁'));
+    strip.appendChild(el('span', 'bp-promo-strip-text', text));
+    root.appendChild(strip);
+  }
+
   function renderServices(container, services, businessType) {
     var labels = CATEGORY_LABELS[businessType] || CATEGORY_LABELS.barber;
     var byCat = {};
@@ -260,7 +269,7 @@
 
   window.BPC = {
     APP: APP, $: $, el: el, ltr: ltr, link: link, card: card, cld: cld,
-    renderHours: renderHours, promoActive: promoActive, renderServices: renderServices,
+    renderHours: renderHours, promoActive: promoActive, renderPromoStrip: renderPromoStrip, renderServices: renderServices,
     renderContact: renderContact, renderAmenities: renderAmenities, renderGallery: renderGallery, heroAvatar: heroAvatar,
     getJson: getJson, showError: showError, showContent: showContent, runLoad: runLoad
   };

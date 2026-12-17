@@ -36,6 +36,7 @@
     B.renderAmenities(root, info.amenities);
     B.renderContact(root, { phone: info.shopPhone || info.phone, address: info.shopAddress, instagramUrl: info.instagramUrl });
     B.renderGallery(root, info.shopImages, name);
+    B.renderPromoStrip(root, info.promotionText, info.promotionExpiry);
 
     // Booking CTA → the existing app flow with the barber pre-selected
     B.showContent(B.APP + '/?barber=' + encodeURIComponent(barberId));

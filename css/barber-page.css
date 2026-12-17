@@ -54,6 +54,23 @@ a { color: inherit; }
   padding: 12px 16px; margin: 8px 0 20px; font-weight: 700; text-align: center;
 }
 
+/* Closing promotion strip: gentle shimmer + icon pulse, static for reduced-motion */
+.bp-promo-strip {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 8px 0 20px; padding: 14px 16px; border-radius: var(--radius-sm); text-align: center;
+  font-weight: 800; font-size: 1.05rem; color: #5a3b00;
+  background: linear-gradient(135deg, #fff3c4, #ffe08a); border: 1px solid var(--gold);
+}
+.bp-promo-strip::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+  animation: bpShimmer 4s ease-in-out infinite;
+}
+.bp-promo-strip-icon { display: inline-block; animation: bpBeat 2s ease-in-out infinite; }
+@keyframes bpShimmer { 0%, 60% { left: -60%; } 100% { left: 120%; } }
+@keyframes bpBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .bp-promo-strip::after, .bp-promo-strip-icon { animation: none; } }
+
 /* Cards */
 .bp-card {
   background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius);
